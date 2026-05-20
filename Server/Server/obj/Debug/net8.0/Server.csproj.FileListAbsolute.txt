@@ -1,0 +1,14 @@
+D:\Task_NP\Server\Server\bin\Debug\net8.0\Server.exe
+D:\Task_NP\Server\Server\bin\Debug\net8.0\Server.deps.json
+D:\Task_NP\Server\Server\bin\Debug\net8.0\Server.runtimeconfig.json
+D:\Task_NP\Server\Server\bin\Debug\net8.0\Server.dll
+D:\Task_NP\Server\Server\bin\Debug\net8.0\Server.pdb
+D:\Task_NP\Server\Server\obj\Debug\net8.0\Server.GeneratedMSBuildEditorConfig.editorconfig
+D:\Task_NP\Server\Server\obj\Debug\net8.0\Server.AssemblyInfoInputs.cache
+D:\Task_NP\Server\Server\obj\Debug\net8.0\Server.AssemblyInfo.cs
+D:\Task_NP\Server\Server\obj\Debug\net8.0\Server.csproj.CoreCompileInputs.cache
+D:\Task_NP\Server\Server\obj\Debug\net8.0\Server.dll
+D:\Task_NP\Server\Server\obj\Debug\net8.0\refint\Server.dll
+D:\Task_NP\Server\Server\obj\Debug\net8.0\Server.pdb
+D:\Task_NP\Server\Server\obj\Debug\net8.0\Server.genruntimeconfig.cache
+D:\Task_NP\Server\Server\obj\Debug\net8.0\ref\Server.dll

@@ -1,0 +1,71 @@
+Team, follow these steps exactly to start working on your Edge Functions. This will ensure we all work on the SAME backend project without conflicts.
+
+---
+
+## 🔧 Setup (do this once)
+
+1. Open PowerShell (normal, NOT admin)
+
+2. Create your backend folder:
+
+```bash
+mkdir shuttle-backend
+cd shuttle-backend
+```
+
+3. Initialize Supabase:
+
+```bash
+supabase init
+```
+
+4. Login:
+
+```bash
+supabase login
+```
+
+5. Link to our shared project:
+
+```bash
+supabase link --project-ref Replace_With_YOUR_PROJECT_ID
+```
+
+(project ID: uspmtthirtlemqfznyyl )
+
+---
+
+## 🚀 Create your functions
+
+Now create ONLY your assigned functions:
+---
+
+## 🧠 Rules (VERY IMPORTANT)
+
+* DO NOT edit anyone else’s function
+* DO NOT create random function names
+* DO NOT make functions depend on each other
+
+Each function must:
+
+* Read from Firestore
+* Write to Firestore
+* Return:
+
+```json
+{
+  "success": true/false,
+  "message": "...",
+  "data": optional
+}
+```
+
+---
+
+## then Test & Deploy CLI is:
+
+```bash
+supabase functions deploy function-name
+``
+If anything is unclear, ask BEFORE implementing.
+

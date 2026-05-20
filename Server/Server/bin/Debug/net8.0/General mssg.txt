@@ -1,0 +1,231 @@
+this message contains everything you need to start working on the Supabase Edge Functions. Please read it carefully before starting. This will ensure we avoid rework and integration issues later.
+
+---
+
+General Rules (VERY IMPORTANT)
+
+1. Each of you will build their functions **independently**.
+
+   * No function should call another function.
+   * All communication happens through **Firestore only**.
+
+2. Each function must:
+
+   * Read from Firestore
+   * Write to Firestore
+   * Perform its logic
+   * Return a response
+
+3. If your logic depends on **latest data**, keep it in the SAME function.
+   ❌ Do NOT split dependent logic across multiple functions (this avoids race conditions).
+
+4.Inside your Supabase project structure:
+
+supabase/
+ └── functions/
+      ├── booking/
+      ├── tracking/
+      ├── notifications/
+
+---
+
+##Avoid Race Conditions
+
+Bad example:
+
+* Function A writes location
+* Function B checks location separately
+
+👉 This may fail if B runs before A finishes.
+
+Correct approach:
+
+* One function does everything:
+
+Example flow:
+
+* Driver calls `/update-location`
+* Function updates location in Firestore
+* AFTER writing → it checks:
+  “Is shuttle near station?”
+* If yes → send notification
+
+👉 Everything happens in ONE function → no timing issues.
+
+---
+
+## Functions Rules (VERY IMPORTANT)
+
+### Naming
+
+Use kebab-case:
+
+* create-booking
+* update-location
+* send-notification
+
+---
+
+### Request Format (JSON)
+
+Example:
+
+```json
+{
+  "userId": "123",
+  "tripId": "456"
+}
+```
+
+---
+
+### Response Format (ALL functions must follow this)
+
+```json
+{
+  "success": true,
+  "message": "Description of result",
+  "data": {}
+}
+```
+always use:
+
+* success
+* message
+* data (optional)
+
+---
+
+##  Development Steps (for each person)
+
+1. Create your function:
+
+```bash
+supabase functions new your-function-name
+```
+
+2. Write your TypeScript logic
+
+3. Test locally (Postman or curl)
+
+4. Deploy:
+
+```bash
+supabase functions deploy your-function-name
+```
+
+👉 Deploy = make your function live and get a URL
+
+5. Share your endpoint URL when done
+
+---
+
+## 👤 Task Distribution
+
+### Shrouk — Booking & Trip Management
+
+#### Collections:
+
+* users
+* trips
+* bookings
+* shuttles
+
+#### Functions:
+
+* create-booking
+* assign-shuttle
+* start-trip
+* end-trip
+
+#### Responsibilities:
+
+* User books a trip
+* Create booking in Firestore
+* Assign shuttle
+* Update trip status
+
+---
+
+### Mohamed — Tracking & Routing
+
+#### Collections:
+
+* shuttle_locations
+* trips
+* routes
+* stations
+
+#### Functions:
+
+* update-location
+* calculate-route (basic version)
+* get-nearest-station
+
+#### Responsibilities:
+
+* Receive driver location
+* Update Firestore
+* Run A* (converted to JS if needed)
+* Update route
+
+#### Example Flow:
+
+* Driver calls `/update-location`
+* Function updates location
+* AFTER writing → calculate distance
+* If near station → trigger notification
+
+---
+
+### Naiera — Notifications & Alerts
+
+#### Collections:
+
+* notifications
+* alerts
+* trips
+* shuttle_locations
+
+#### Functions:
+
+* send-notification
+* auto-notify-arrival
+* manual-notification
+
+#### Responsibilities:
+
+* Send FCM notifications
+* Handle admin notifications
+* Trigger automatic alerts
+
+---
+ IMPORTANT DESIGN RULE
+
+If your feature depends on real-time data:
+👉 DO NOT split it across functions
+👉 Keep it inside ONE function
+
+---
+
+##Testing Rules
+
+Each of you must:
+
+* Test your function independently
+* Use real Firestore data
+* Make sure:
+
+  * No crashes
+  * Correct response format
+  * Correct database updates
+
+---
+
+##Integration (VERY SIMPLE)
+
+There is NO direct integration between you.
+
+Later:
+
+* Flutter will call your function URLs

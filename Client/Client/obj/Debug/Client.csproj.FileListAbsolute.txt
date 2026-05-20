@@ -1,0 +1,11 @@
+D:\Task_NP\Client\Client\obj\Debug\Client.csproj.AssemblyReference.cache
+D:\Task_NP\Client\Client\obj\Debug\Client.Properties.Resources.resources
+D:\Task_NP\Client\Client\obj\Debug\Client.csproj.GenerateResource.cache
+D:\Task_NP\Client\Client\obj\Debug\Client.csproj.CoreCompileInputs.cache
+D:\Task_NP\Client\Client\bin\Debug\Client.exe.config
+D:\Task_NP\Client\Client\bin\Debug\Client.exe
+D:\Task_NP\Client\Client\bin\Debug\Client.pdb
+D:\Task_NP\Client\Client\obj\Debug\Client.Form1.resources
+D:\Task_NP\Client\Client\obj\Debug\Client.exe
+D:\Task_NP\Client\Client\obj\Debug\Client.pdb
+D:\Task_NP\Client\Client\obj\Debug\Client.exe.config
